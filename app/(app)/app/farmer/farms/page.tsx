@@ -1,7 +1,8 @@
 import { cookies } from "next/headers"
 import { eq, inArray } from "drizzle-orm"
 import Link from "next/link"
-import { Plus, MapPin, CalendarCheck, TreePine, LayoutGrid } from "lucide-react"
+import { Plus } from "lucide-react"
+import { PiMapPinFill, PiCalendarCheckFill, PiTreeFill, PiGridFourFill } from "react-icons/pi"
 
 import { db } from "@/lib/db"
 import { farms, plots, trees, reservations } from "@/lib/db/schema"
@@ -18,11 +19,10 @@ async function getFarmerId() {
 export default async function FarmerFarmsPage() {
   const farmerId = await getFarmerId()
 
-  const farmerFarms = db
+  const farmerFarms = await db
     .select()
     .from(farms)
     .where(eq(farms.farmerId, farmerId))
-    .all()
 
   const farmIds = farmerFarms.map((f) => f.id)
 
@@ -31,14 +31,14 @@ export default async function FarmerFarmsPage() {
   let allReservations: typeof reservations.$inferSelect[] = []
 
   if (farmIds.length > 0) {
-    allPlots = db.select().from(plots).where(inArray(plots.farmId, farmIds)).all()
-    allTrees = db.select().from(trees).where(inArray(trees.farmId, farmIds)).all()
+    allPlots = await db.select().from(plots).where(inArray(plots.farmId, farmIds))
+    allTrees = await db.select().from(trees).where(inArray(trees.farmId, farmIds))
 
     const plotIds = allPlots.map((p) => p.id)
     const treeIds = allTrees.map((t) => t.id)
 
     if (plotIds.length > 0 || treeIds.length > 0) {
-      const all = db.select().from(reservations).all()
+      const all = await db.select().from(reservations)
       allReservations = all.filter(
         (r) =>
           (r.plotId && plotIds.includes(r.plotId)) ||
@@ -65,9 +65,9 @@ export default async function FarmerFarmsPage() {
         <Card>
           <CardContent className="flex flex-col items-center justify-center py-16 text-center">
             <div className="mb-4 flex size-16 items-center justify-center rounded-full bg-primary/10 text-primary">
-              <TreePine className="size-8" />
+              <PiTreeFill className="size-8" />
             </div>
-            <h3 className="font-display text-lg font-medium">No farms yet</h3>
+            <h3 className="font-display text-lg font-medium">Your first farm starts here</h3>
             <p className="mt-1 max-w-sm text-sm text-muted-foreground">
               Get started by adding your first farm. You can then add plots and trees for consumers to rent.
             </p>
@@ -123,21 +123,21 @@ export default async function FarmerFarmsPage() {
                     <div>
                       <h3 className="font-display text-base font-semibold">{farm.name}</h3>
                       <div className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
-                        <MapPin className="size-3" />
+                        <PiMapPinFill className="size-3" />
                         {farm.location}
                       </div>
                     </div>
                     <div className="flex items-center gap-4 text-xs text-muted-foreground">
                       <span className="flex items-center gap-1">
-                        <CalendarCheck className="size-3" />
+                        <PiCalendarCheckFill className="size-3" />
                         {activeRes.length} active
                       </span>
                       <span className="flex items-center gap-1">
-                        <LayoutGrid className="size-3" />
+                        <PiGridFourFill className="size-3" />
                         {farmPlots.length} plots
                       </span>
                       <span className="flex items-center gap-1">
-                        <TreePine className="size-3" />
+                        <PiTreeFill className="size-3" />
                         {farmTrees.length} trees
                       </span>
                     </div>

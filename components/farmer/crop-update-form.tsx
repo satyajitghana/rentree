@@ -59,13 +59,13 @@ export function CropUpdateForm({
 
       if (!res.ok) throw new Error("Failed to post update")
 
-      toast.success("Crop update posted successfully")
+      toast.success("Update posted. Your customers will love seeing this")
       e.currentTarget.reset()
       setGrowth([50])
       setSelectedReservation("")
       setUpdateType("update")
     } catch {
-      toast.error("Something went wrong. Please try again.")
+      toast.error("That didn't go through. Give it another try?")
     } finally {
       setLoading(false)
     }

@@ -58,7 +58,7 @@ export async function POST(
       createdAt: format(new Date(), "yyyy-MM-dd'T'HH:mm:ss"),
     }
 
-    db.insert(schema.cropUpdates).values(update).run()
+    await db.insert(schema.cropUpdates).values(update)
 
     return NextResponse.json(update, { status: 201 })
   } catch (error) {

@@ -13,7 +13,7 @@ export default async function EditFarmPage({
 }) {
   const { id } = await params
 
-  const farm = db.select().from(farms).where(eq(farms.id, id)).get()
+  const [farm] = await db.select().from(farms).where(eq(farms.id, id))
   if (!farm) return notFound()
 
   return (

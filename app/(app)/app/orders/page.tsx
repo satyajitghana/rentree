@@ -1,7 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { Package, ChevronDown, ChevronUp } from "lucide-react"
+import Link from "next/link"
+import { ChevronDown, ChevronUp } from "lucide-react"
+import { PiPackageFill } from "react-icons/pi"
 import { motion, AnimatePresence } from "motion/react"
 
 import { PageHeader } from "@/components/shared/page-header"
@@ -46,7 +48,7 @@ function OrderCard({ order }: { order: Order }) {
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-              <Package className="size-5" />
+              <PiPackageFill className="size-5" />
             </div>
             <div className="space-y-0.5">
               <div className="flex items-center gap-2">
@@ -68,7 +70,7 @@ function OrderCard({ order }: { order: Order }) {
           </div>
           <div className="flex items-center gap-3">
             <span className="font-display text-base font-semibold text-primary">
-              ${order.totalAmount.toFixed(2)}
+              ₹{order.totalAmount.toFixed(2)}
             </span>
             <Button variant="ghost" size="icon-xs">
               {expanded ? (
@@ -110,12 +112,11 @@ function OrderCard({ order }: { order: Order }) {
                         {item.productName}
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        Qty: {item.quantity} &times; $
-                        {item.unitPrice.toFixed(2)}
+                        Qty: {item.quantity} &times; ₹{item.unitPrice.toFixed(2)}
                       </p>
                     </div>
                     <span className="text-sm font-medium">
-                      ${item.totalPrice.toFixed(2)}
+                      ₹{item.totalPrice.toFixed(2)}
                     </span>
                   </div>
                 ))}
@@ -125,20 +126,20 @@ function OrderCard({ order }: { order: Order }) {
               <div className="space-y-1 rounded-lg border p-3 text-sm">
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Subtotal</span>
-                  <span>${order.subtotal.toFixed(2)}</span>
+                  <span>₹{order.subtotal.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Service fee</span>
-                  <span>${order.serviceFee.toFixed(2)}</span>
+                  <span>₹{order.serviceFee.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Shipping</span>
-                  <span>${order.shippingCost.toFixed(2)}</span>
+                  <span>₹{order.shippingCost.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between border-t pt-1 font-semibold">
                   <span>Total</span>
                   <span className="text-primary">
-                    ${order.totalAmount.toFixed(2)}
+                    ₹{order.totalAmount.toFixed(2)}
                   </span>
                 </div>
               </div>
@@ -204,13 +205,16 @@ export default function OrdersPage() {
       ) : orders.length === 0 ? (
         <div className="flex flex-col items-center justify-center gap-3 py-16 text-center">
           <div className="flex size-16 items-center justify-center rounded-full bg-muted">
-            <Package className="size-8 text-muted-foreground" />
+            <PiPackageFill className="size-8 text-muted-foreground" />
           </div>
-          <h3 className="font-display text-lg font-semibold">No orders yet</h3>
+          <h3 className="font-display text-lg font-semibold">Your pantry awaits</h3>
           <p className="max-w-sm text-sm text-muted-foreground">
-            Visit the Farm Shop to order fresh produce directly from our
+            Browse the Farm Shop to discover fresh, seasonal produce from our
             partner farms.
           </p>
+          <Button variant="outline" asChild>
+            <Link href="/app/shop">Visit the Farm Shop</Link>
+          </Button>
         </div>
       ) : (
         <div className="space-y-3">

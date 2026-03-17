@@ -1,15 +1,15 @@
 "use client"
 
-import { Package, Truck, MapPin, Home, CheckCircle2 } from "lucide-react"
+import { PiPackageFill, PiTruckFill, PiMapPinFill, PiHouseFill, PiCheckCircleFill } from "react-icons/pi"
 
 import { cn } from "@/lib/utils"
 
 const STEPS = [
-  { key: "preparing", label: "Preparing", icon: Package },
-  { key: "picked_up", label: "Picked Up", icon: CheckCircle2 },
-  { key: "in_transit", label: "In Transit", icon: Truck },
-  { key: "out_for_delivery", label: "Out for Delivery", icon: MapPin },
-  { key: "delivered", label: "Delivered", icon: Home },
+  { key: "preparing", label: "Preparing", icon: PiPackageFill },
+  { key: "picked_up", label: "Picked Up", icon: PiCheckCircleFill },
+  { key: "in_transit", label: "In Transit", icon: PiTruckFill },
+  { key: "out_for_delivery", label: "Out for Delivery", icon: PiMapPinFill },
+  { key: "delivered", label: "Delivered", icon: PiHouseFill },
 ] as const
 
 export function ShipmentTracker({

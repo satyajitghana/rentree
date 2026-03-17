@@ -1,6 +1,6 @@
-import { sqliteTable, text, integer, real } from "drizzle-orm/sqlite-core"
+import { pgTable, text, integer, real, boolean } from "drizzle-orm/pg-core"
 
-export const users = sqliteTable("users", {
+export const users = pgTable("users", {
   id: text("id").primaryKey(),
   name: text("name").notNull(),
   email: text("email").notNull().unique(),
@@ -11,7 +11,7 @@ export const users = sqliteTable("users", {
   createdAt: text("created_at").notNull(),
 })
 
-export const farms = sqliteTable("farms", {
+export const farms = pgTable("farms", {
   id: text("id").primaryKey(),
   farmerId: text("farmer_id")
     .notNull()
@@ -24,14 +24,14 @@ export const farms = sqliteTable("farms", {
   images: text("images").notNull(), // JSON array
   rating: real("rating").default(0),
   reviewCount: integer("review_count").default(0),
-  isOrganic: integer("is_organic", { mode: "boolean" }).default(true),
+  isOrganic: boolean("is_organic").default(true),
   certifications: text("certifications"), // JSON
   farmSize: text("farm_size"),
-  isActive: integer("is_active", { mode: "boolean" }).default(true),
+  isActive: boolean("is_active").default(true),
   createdAt: text("created_at").notNull(),
 })
 
-export const plots = sqliteTable("plots", {
+export const plots = pgTable("plots", {
   id: text("id").primaryKey(),
   farmId: text("farm_id")
     .notNull()
@@ -54,7 +54,7 @@ export const plots = sqliteTable("plots", {
   createdAt: text("created_at").notNull(),
 })
 
-export const trees = sqliteTable("trees", {
+export const trees = pgTable("trees", {
   id: text("id").primaryKey(),
   farmId: text("farm_id")
     .notNull()
@@ -77,7 +77,7 @@ export const trees = sqliteTable("trees", {
   createdAt: text("created_at").notNull(),
 })
 
-export const reservations = sqliteTable("reservations", {
+export const reservations = pgTable("reservations", {
   id: text("id").primaryKey(),
   userId: text("user_id")
     .notNull()
@@ -112,7 +112,7 @@ export const reservations = sqliteTable("reservations", {
   createdAt: text("created_at").notNull(),
 })
 
-export const cropUpdates = sqliteTable("crop_updates", {
+export const cropUpdates = pgTable("crop_updates", {
   id: text("id").primaryKey(),
   reservationId: text("reservation_id")
     .notNull()
@@ -128,7 +128,7 @@ export const cropUpdates = sqliteTable("crop_updates", {
   createdAt: text("created_at").notNull(),
 })
 
-export const harvests = sqliteTable("harvests", {
+export const harvests = pgTable("harvests", {
   id: text("id").primaryKey(),
   reservationId: text("reservation_id")
     .notNull()
@@ -144,7 +144,7 @@ export const harvests = sqliteTable("harvests", {
   createdAt: text("created_at").notNull(),
 })
 
-export const shipments = sqliteTable("shipments", {
+export const shipments = pgTable("shipments", {
   id: text("id").primaryKey(),
   harvestId: text("harvest_id")
     .notNull()
@@ -168,12 +168,12 @@ export const shipments = sqliteTable("shipments", {
   shippingCost: real("shipping_cost"),
   weight: text("weight"),
   address: text("address").notNull(),
-  issueReported: integer("issue_reported", { mode: "boolean" }).default(false),
+  issueReported: boolean("issue_reported").default(false),
   issueDescription: text("issue_description"),
   createdAt: text("created_at").notNull(),
 })
 
-export const reviews = sqliteTable("reviews", {
+export const reviews = pgTable("reviews", {
   id: text("id").primaryKey(),
   farmId: text("farm_id")
     .notNull()
@@ -189,7 +189,7 @@ export const reviews = sqliteTable("reviews", {
   createdAt: text("created_at").notNull(),
 })
 
-export const products = sqliteTable("products", {
+export const products = pgTable("products", {
   id: text("id").primaryKey(),
   farmId: text("farm_id")
     .notNull()
@@ -206,7 +206,7 @@ export const products = sqliteTable("products", {
   shippingEstimate: real("shipping_estimate").notNull(),
   totalPrice: real("total_price").notNull(),
   availableQuantity: integer("available_quantity").notNull(),
-  isOrganic: integer("is_organic", { mode: "boolean" }).default(true),
+  isOrganic: boolean("is_organic").default(true),
   harvestDate: text("harvest_date"),
   bestBefore: text("best_before"),
   image: text("image"),
@@ -216,7 +216,7 @@ export const products = sqliteTable("products", {
   createdAt: text("created_at").notNull(),
 })
 
-export const orders = sqliteTable("orders", {
+export const orders = pgTable("orders", {
   id: text("id").primaryKey(),
   userId: text("user_id")
     .notNull()
@@ -240,7 +240,7 @@ export const orders = sqliteTable("orders", {
   createdAt: text("created_at").notNull(),
 })
 
-export const orderItems = sqliteTable("order_items", {
+export const orderItems = pgTable("order_items", {
   id: text("id").primaryKey(),
   orderId: text("order_id")
     .notNull()

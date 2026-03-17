@@ -15,11 +15,10 @@ async function getFarmerId() {
 export default async function FarmerShopPage() {
   const farmerId = await getFarmerId()
 
-  const farmerFarms = db
+  const farmerFarms = await db
     .select()
     .from(farms)
     .where(eq(farms.farmerId, farmerId))
-    .all()
 
   if (farmerFarms.length === 0) {
     return (
@@ -37,11 +36,10 @@ export default async function FarmerShopPage() {
     )
   }
 
-  const farmerProducts = db
+  const farmerProducts = await db
     .select()
     .from(products)
     .where(eq(products.farmerId, farmerId))
-    .all()
 
   const farmOptions = farmerFarms.map((f) => ({ id: f.id, name: f.name }))
 

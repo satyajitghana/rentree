@@ -15,11 +15,10 @@ async function getFarmerId() {
 export default async function FarmerReservationsPage() {
   const farmerId = await getFarmerId()
 
-  const farmerFarms = db
+  const farmerFarms = await db
     .select()
     .from(farms)
     .where(eq(farms.farmerId, farmerId))
-    .all()
 
   const farmIds = farmerFarms.map((f) => f.id)
   if (farmIds.length === 0) {
@@ -38,15 +37,15 @@ export default async function FarmerReservationsPage() {
     )
   }
 
-  const farmerPlots = db.select().from(plots).where(inArray(plots.farmId, farmIds)).all()
-  const farmerTrees = db.select().from(trees).where(inArray(trees.farmId, farmIds)).all()
+  const farmerPlots = await db.select().from(plots).where(inArray(plots.farmId, farmIds))
+  const farmerTrees = await db.select().from(trees).where(inArray(trees.farmId, farmIds))
 
   const plotIds = farmerPlots.map((p) => p.id)
   const treeIds = farmerTrees.map((t) => t.id)
 
   let farmerReservations: (typeof reservations.$inferSelect)[] = []
   if (plotIds.length > 0 || treeIds.length > 0) {
-    const allRes = db.select().from(reservations).all()
+    const allRes = await db.select().from(reservations)
     farmerReservations = allRes.filter(
       (r) =>
         (r.plotId && plotIds.includes(r.plotId)) ||
@@ -56,7 +55,7 @@ export default async function FarmerReservationsPage() {
 
   const userIds = [...new Set(farmerReservations.map((r) => r.userId))]
   const allUsers = userIds.length > 0
-    ? db.select().from(users).where(inArray(users.id, userIds)).all()
+    ? await db.select().from(users).where(inArray(users.id, userIds))
     : []
   const userMap = Object.fromEntries(allUsers.map((u) => [u.id, u]))
 

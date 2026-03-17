@@ -2,7 +2,8 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { ArrowLeft, Minus, Plus, Trash2, ShoppingBag } from "lucide-react"
+import { ArrowLeft, Minus, Plus, Trash2 } from "lucide-react"
+import { PiShoppingBagFill } from "react-icons/pi"
 
 import { PageHeader } from "@/components/shared/page-header"
 import { CheckoutForm } from "@/components/shop/checkout-form"
@@ -59,7 +60,7 @@ export default function CartPage() {
       {items.length === 0 ? (
         <div className="flex flex-col items-center justify-center gap-4 py-16 text-center">
           <div className="flex size-16 items-center justify-center rounded-full bg-muted">
-            <ShoppingBag className="size-8 text-muted-foreground" />
+            <PiShoppingBagFill className="size-8 text-muted-foreground" />
           </div>
           <h3 className="font-display text-lg font-semibold">
             Your cart is empty
@@ -128,7 +129,7 @@ export default function CartPage() {
                         </div>
                         <div className="flex items-center gap-3">
                           <span className="text-sm font-semibold">
-                            ${(item.price * item.quantity).toFixed(2)}
+                            ₹{(item.price * item.quantity).toFixed(2)}
                           </span>
                           <Button
                             variant="ghost"

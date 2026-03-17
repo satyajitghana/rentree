@@ -136,7 +136,7 @@ export function ShopFilters() {
         {/* Price Range */}
         <div className="space-y-1.5">
           <Label className="text-xs text-muted-foreground">
-            Price: ${priceRange[0]} &ndash; ${priceRange[1]}
+            Price: ₹{priceRange[0]} &ndash; ₹{priceRange[1]}
           </Label>
           <div className="px-1 pt-2">
             <Slider

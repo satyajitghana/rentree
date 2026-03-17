@@ -3,7 +3,13 @@
 import * as React from "react"
 import { useRouter } from "next/navigation"
 import { motion } from "motion/react"
-import { ShoppingBag, Wheat } from "lucide-react"
+import {
+  PiShoppingBagFill,
+  PiGrainsFill,
+  PiLeafFill,
+  PiShieldCheckFill,
+  PiTruckFill,
+} from "react-icons/pi"
 
 import { useCurrentUser, type User } from "@/hooks/use-current-user"
 import { Logo } from "@/components/shared/logo"
@@ -55,7 +61,7 @@ export default function LoginPage() {
           className="group flex cursor-pointer flex-col items-center gap-4 rounded-xl border border-primary/20 bg-card p-8 text-center ring-1 ring-foreground/5 transition-shadow hover:shadow-lg hover:shadow-primary/10"
         >
           <div className="flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-colors group-hover:bg-primary/20">
-            <ShoppingBag className="size-8" />
+            <PiShoppingBagFill className="size-8" />
           </div>
           <div className="flex flex-col gap-1">
             <h2 className="text-xl font-semibold text-foreground">
@@ -75,7 +81,7 @@ export default function LoginPage() {
           className="group flex cursor-pointer flex-col items-center gap-4 rounded-xl border border-amber-500/20 bg-card p-8 text-center ring-1 ring-foreground/5 transition-shadow hover:shadow-lg hover:shadow-amber-500/10"
         >
           <div className="flex size-16 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600 transition-colors group-hover:bg-amber-500/20 dark:text-amber-400">
-            <Wheat className="size-8" />
+            <PiGrainsFill className="size-8" />
           </div>
           <div className="flex flex-col gap-1">
             <h2 className="text-xl font-semibold text-foreground">
@@ -91,6 +97,21 @@ export default function LoginPage() {
       <p className="text-sm text-muted-foreground">
         Choose how you&apos;d like to explore Rentree
       </p>
+
+      <div className="flex items-center justify-center gap-6 text-xs text-muted-foreground">
+        <span className="flex items-center gap-1">
+          <PiLeafFill className="size-3 text-emerald-500" />
+          100% Organic
+        </span>
+        <span className="flex items-center gap-1">
+          <PiShieldCheckFill className="size-3 text-primary" />
+          QR Verified
+        </span>
+        <span className="flex items-center gap-1">
+          <PiTruckFill className="size-3 text-amber-500" />
+          Farm to Door
+        </span>
+      </div>
     </div>
   )
 }

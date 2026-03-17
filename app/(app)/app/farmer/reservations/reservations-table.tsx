@@ -2,7 +2,8 @@
 
 import * as React from "react"
 import { toast } from "sonner"
-import { Check, Eye } from "lucide-react"
+import { Check } from "lucide-react"
+import { PiEyeFill } from "react-icons/pi"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -74,11 +75,11 @@ export function ReservationsTable({
     },
     {
       header: "Deposit",
-      accessor: (row) => `$${row.depositPaid.toFixed(2)}`,
+      accessor: (row) => `₹${row.depositPaid.toFixed(2)}`,
     },
     {
       header: "Total",
-      accessor: (row) => `$${row.totalAmount.toFixed(2)}`,
+      accessor: (row) => `₹${row.totalAmount.toFixed(2)}`,
     },
     { header: "Season", accessor: (row) => `${row.seasonStart} - ${row.seasonEnd}` },
     {
@@ -102,7 +103,7 @@ export function ReservationsTable({
               setDetailOpen(true)
             }}
           >
-            <Eye className="size-3" />
+            <PiEyeFill className="size-3" />
           </Button>
         </div>
       ),
@@ -158,11 +159,11 @@ export function ReservationsTable({
                 </div>
                 <div>
                   <p className="text-muted-foreground">Deposit Paid</p>
-                  <p className="font-medium">${selectedRes.depositPaid.toFixed(2)}</p>
+                  <p className="font-medium">₹{selectedRes.depositPaid.toFixed(2)}</p>
                 </div>
                 <div>
                   <p className="text-muted-foreground">Total Amount</p>
-                  <p className="font-medium">${selectedRes.totalAmount.toFixed(2)}</p>
+                  <p className="font-medium">₹{selectedRes.totalAmount.toFixed(2)}</p>
                 </div>
               </div>
               <div>

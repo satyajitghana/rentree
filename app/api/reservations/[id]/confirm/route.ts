@@ -10,11 +10,10 @@ export async function POST(
   try {
     const { id } = await params
 
-    const reservation = db
+    const [reservation] = await db
       .select()
       .from(schema.reservations)
       .where(eq(schema.reservations.id, id))
-      .get()
 
     if (!reservation) {
       return NextResponse.json(
@@ -23,10 +22,9 @@ export async function POST(
       )
     }
 
-    db.update(schema.reservations)
+    await db.update(schema.reservations)
       .set({ status: "confirmed" })
       .where(eq(schema.reservations.id, id))
-      .run()
 
     return NextResponse.json({ success: true, status: "confirmed" })
   } catch (error) {

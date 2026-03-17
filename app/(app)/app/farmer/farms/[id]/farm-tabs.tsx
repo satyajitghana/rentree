@@ -46,11 +46,11 @@ const reservationColumns: Column<Reservation>[] = [
   },
   {
     header: "Deposit",
-    accessor: (row) => `$${row.depositPaid.toFixed(2)}`,
+    accessor: (row) => `₹${row.depositPaid.toFixed(2)}`,
   },
   {
     header: "Total",
-    accessor: (row) => `$${row.totalAmount.toFixed(2)}`,
+    accessor: (row) => `₹${row.totalAmount.toFixed(2)}`,
   },
   { header: "Season Start", accessor: "seasonStart" },
   { header: "Season End", accessor: "seasonEnd" },

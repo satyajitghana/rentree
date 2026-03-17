@@ -50,9 +50,9 @@ export async function PUT(
     if (certifications !== undefined) updates.certifications = certifications || null
     if (imageList) updates.images = JSON.stringify(imageList)
 
-    db.update(farms).set(updates).where(eq(farms.id, id)).run()
+    await db.update(farms).set(updates).where(eq(farms.id, id))
 
-    const updated = db.select().from(farms).where(eq(farms.id, id)).get()
+    const [updated] = await db.select().from(farms).where(eq(farms.id, id))
     return NextResponse.json(updated)
   } catch (error) {
     console.error("Update farm error:", error)

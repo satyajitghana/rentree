@@ -1,4 +1,4 @@
-import { AlertTriangleIcon } from "lucide-react"
+import { PiWarningFill } from "react-icons/pi"
 
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
@@ -73,7 +73,7 @@ const statusStyles: Record<string, { className: string, variant?: "default" | "s
   issue_reported: {
     className: "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400",
     variant: "secondary",
-    icon: <AlertTriangleIcon className="size-3" />,
+    icon: <PiWarningFill className="size-3" />,
   },
   available: {
     className: "border-green-500 text-green-700 dark:border-green-400 dark:text-green-400",

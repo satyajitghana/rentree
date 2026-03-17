@@ -1,6 +1,7 @@
 "use client"
 
-import { Package, MapPin, ExternalLink } from "lucide-react"
+import { ExternalLink } from "lucide-react"
+import { PiPackageFill, PiMapPinFill } from "react-icons/pi"
 
 import { cn } from "@/lib/utils"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -33,7 +34,7 @@ export function ShipmentCard({
       <CardHeader className="flex-row items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
-            <Package className="size-4" />
+            <PiPackageFill className="size-4" />
           </div>
           <div>
             <CardTitle className="text-sm">
@@ -88,7 +89,7 @@ export function ShipmentCard({
         </div>
 
         <div className="flex items-start gap-2 rounded-lg bg-muted/50 p-3">
-          <MapPin className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
+          <PiMapPinFill className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
           <p className="text-xs text-muted-foreground">{shipment.address}</p>
         </div>
 

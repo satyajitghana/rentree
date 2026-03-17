@@ -2,7 +2,8 @@
 
 import * as React from "react"
 import { toast } from "sonner"
-import { Plus, Pencil, Trash2, QrCode } from "lucide-react"
+import { Plus, Pencil, Trash2 } from "lucide-react"
+import { PiQrCodeFill } from "react-icons/pi"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -129,12 +130,12 @@ export function TreeManager({
             setQrOpen(true)
           }}
         >
-          <QrCode className="size-4" />
+          <PiQrCodeFill className="size-4" />
         </Button>
       ),
     },
     { header: "Est. Yield", accessor: (row) => row.estimatedYield ?? "-" },
-    { header: "Price", accessor: (row) => `$${row.farmPrice}` },
+    { header: "Price", accessor: (row) => `₹${row.farmPrice}` },
     {
       header: "Status",
       accessor: (row) => <StatusBadge status={row.status} type="tree" />,
@@ -183,7 +184,7 @@ export function TreeManager({
                   <Input id="tree-yield" name="estimatedYield" placeholder="e.g. 80-100 kg" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="tree-price">Price per Season ($)</Label>
+                  <Label htmlFor="tree-price">Price per Season (₹)</Label>
                   <Input id="tree-price" name="farmPrice" type="number" step="0.01" placeholder="250" required />
                 </div>
               </div>

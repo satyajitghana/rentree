@@ -12,24 +12,23 @@ export async function GET() {
     const cookieStore = await cookies()
     const farmerId = cookieStore.get("rentree-user-id")?.value ?? "farmer-1"
 
-    const farmerFarms = db
+    const farmerFarms = await db
       .select()
       .from(farms)
       .where(eq(farms.farmerId, farmerId))
-      .all()
 
     const farmIds = farmerFarms.map((f) => f.id)
     if (farmIds.length === 0) {
       return NextResponse.json([])
     }
 
-    const farmerPlots = db.select().from(plots).where(inArray(plots.farmId, farmIds)).all()
-    const farmerTrees = db.select().from(trees).where(inArray(trees.farmId, farmIds)).all()
+    const farmerPlots = await db.select().from(plots).where(inArray(plots.farmId, farmIds))
+    const farmerTrees = await db.select().from(trees).where(inArray(trees.farmId, farmIds))
 
     const plotIds = farmerPlots.map((p) => p.id)
     const treeIds = farmerTrees.map((t) => t.id)
 
-    const allRes = db.select().from(reservations).all()
+    const allRes = await db.select().from(reservations)
     const farmerRes = allRes.filter(
       (r) =>
         (r.plotId && plotIds.includes(r.plotId)) ||
@@ -41,11 +40,10 @@ export async function GET() {
       return NextResponse.json([])
     }
 
-    const farmerHarvests = db
+    const farmerHarvests = await db
       .select()
       .from(harvests)
       .where(inArray(harvests.reservationId, resIds))
-      .all()
 
     return NextResponse.json(farmerHarvests)
   } catch (error) {
@@ -76,13 +74,12 @@ export async function POST(request: NextRequest) {
       createdAt: format(new Date(), "yyyy-MM-dd'T'HH:mm:ss"),
     }
 
-    db.insert(harvests).values(harvest).run()
+    await db.insert(harvests).values(harvest)
 
     // Update reservation status to harvested
-    db.update(reservations)
+    await db.update(reservations)
       .set({ status: "harvested" })
       .where(eq(reservations.id, reservationId))
-      .run()
 
     return NextResponse.json(harvest, { status: 201 })
   } catch (error) {

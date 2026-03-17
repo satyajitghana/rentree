@@ -15,11 +15,10 @@ async function getFarmerId() {
 export default async function FarmerHarvestsPage() {
   const farmerId = await getFarmerId()
 
-  const farmerFarms = db
+  const farmerFarms = await db
     .select()
     .from(farms)
     .where(eq(farms.farmerId, farmerId))
-    .all()
 
   const farmIds = farmerFarms.map((f) => f.id)
   if (farmIds.length === 0) {
@@ -38,8 +37,8 @@ export default async function FarmerHarvestsPage() {
     )
   }
 
-  const farmerPlots = db.select().from(plots).where(inArray(plots.farmId, farmIds)).all()
-  const farmerTrees = db.select().from(trees).where(inArray(trees.farmId, farmIds)).all()
+  const farmerPlots = await db.select().from(plots).where(inArray(plots.farmId, farmIds))
+  const farmerTrees = await db.select().from(trees).where(inArray(trees.farmId, farmIds))
 
   const plotIds = farmerPlots.map((p) => p.id)
   const treeIds = farmerTrees.map((t) => t.id)
@@ -48,7 +47,7 @@ export default async function FarmerHarvestsPage() {
 
   let farmerReservations: (typeof reservations.$inferSelect)[] = []
   if (plotIds.length > 0 || treeIds.length > 0) {
-    const allRes = db.select().from(reservations).all()
+    const allRes = await db.select().from(reservations)
     farmerReservations = allRes.filter(
       (r) =>
         (r.plotId && plotIds.includes(r.plotId)) ||
@@ -63,11 +62,10 @@ export default async function FarmerHarvestsPage() {
   const resIds = farmerReservations.map((r) => r.id)
   let existingHarvests: (typeof harvests.$inferSelect)[] = []
   if (resIds.length > 0) {
-    existingHarvests = db
+    existingHarvests = await db
       .select()
       .from(harvests)
       .where(inArray(harvests.reservationId, resIds))
-      .all()
   }
 
   const enrichedReservations = harvestableReservations.map((r) => ({

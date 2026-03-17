@@ -1,9 +1,8 @@
 import { format } from "date-fns"
-import { SproutIcon, AlertTriangleIcon, FlagIcon } from "lucide-react"
+import { PiPlantFill, PiWarningFill, PiFlagFill } from "react-icons/pi"
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Progress } from "@/components/ui/progress"
 
 type CropUpdateCardProps = {
   update: {
@@ -19,9 +18,9 @@ type CropUpdateCardProps = {
 }
 
 const typeIcons: Record<string, React.ReactNode> = {
-  update: <SproutIcon className="size-4 text-green-600" />,
-  milestone: <FlagIcon className="size-4 text-blue-600" />,
-  issue: <AlertTriangleIcon className="size-4 text-amber-500" />,
+  update: <PiPlantFill className="size-4 text-green-600" />,
+  milestone: <PiFlagFill className="size-4 text-blue-600" />,
+  issue: <PiWarningFill className="size-4 text-amber-500" />,
 }
 
 export function CropUpdateCard({ update }: CropUpdateCardProps) {
@@ -53,12 +52,19 @@ export function CropUpdateCard({ update }: CropUpdateCardProps) {
         )}
 
         {update.growthPercentage != null && (
-          <div className="space-y-1">
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-muted-foreground">Growth</span>
-              <span className="font-medium">{update.growthPercentage}%</span>
-            </div>
-            <Progress value={update.growthPercentage} className="h-1.5" />
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400">
+            <PiPlantFill className="size-3" />
+            {update.growthPercentage < 10
+              ? "Planted"
+              : update.growthPercentage < 25
+                ? "Sprouting"
+                : update.growthPercentage < 50
+                  ? "Growing"
+                  : update.growthPercentage < 75
+                    ? "Flowering"
+                    : update.growthPercentage < 95
+                      ? "Fruiting"
+                      : "Harvest ready"}
           </div>
         )}
 

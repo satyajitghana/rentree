@@ -19,7 +19,7 @@ import {
 const navLinks = [
   { label: "How It Works", href: "/how-it-works" },
   { label: "About", href: "/about" },
-  { label: "Farm Shop", href: "/shop" },
+  { label: "Farm Shop", href: "/app/shop" },
 ] as const
 
 export function SiteHeader() {

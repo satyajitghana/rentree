@@ -60,7 +60,7 @@ export async function POST(request: NextRequest) {
       createdAt: format(new Date(), "yyyy-MM-dd'T'HH:mm:ss"),
     }
 
-    db.insert(farms).values(farm).run()
+    await db.insert(farms).values(farm)
 
     return NextResponse.json(farm, { status: 201 })
   } catch (error) {

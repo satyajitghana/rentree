@@ -139,7 +139,7 @@ function MatchResultCard({ result }: { result: MatchResult }) {
         <div className="flex items-center justify-between">
           <div>
             <span className="font-display text-lg font-bold text-primary">
-              ${result.price.toFixed(0)}
+              ₹{result.price.toFixed(0)}
             </span>
             <span className="text-xs text-muted-foreground">
               /{result.type === "tree" ? "season" : "total"}
@@ -177,7 +177,7 @@ export default function MatchPage() {
   const [asap, setAsap] = React.useState(false)
 
   // Step 3: Budget
-  const [budget, setBudget] = React.useState([250])
+  const [budget, setBudget] = React.useState([5000])
   const [perSeason, setPerSeason] = React.useState(true)
 
   // Step 4: Preferences
@@ -241,7 +241,7 @@ export default function MatchPage() {
     setSurpriseMe(false)
     setSelectedMonth("")
     setAsap(false)
-    setBudget([250])
+    setBudget([5000])
     setPerSeason(true)
     setOrganic(false)
     setLocation("")
@@ -409,23 +409,23 @@ export default function MatchPage() {
                 <div className="space-y-4">
                   <div className="text-center">
                     <span className="font-display text-4xl font-bold text-primary">
-                      ${budget[0]}
+                      ₹{budget[0]}
                     </span>
-                    {budget[0] >= 2000 && (
+                    {budget[0] >= 50000 && (
                       <span className="text-2xl text-primary">+</span>
                     )}
                   </div>
                   <div className="px-4">
                     <Slider
-                      min={50}
-                      max={2000}
-                      step={50}
+                      min={500}
+                      max={50000}
+                      step={500}
                       value={budget}
                       onValueChange={setBudget}
                     />
                     <div className="mt-2 flex justify-between text-xs text-muted-foreground">
-                      <span>$50</span>
-                      <span>$2,000+</span>
+                      <span>₹500</span>
+                      <span>₹50,000+</span>
                     </div>
                   </div>
                 </div>
@@ -484,7 +484,7 @@ export default function MatchPage() {
                   <div className="relative">
                     <MapPin className="absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                     <Input
-                      placeholder="e.g., California, Pacific Northwest..."
+                      placeholder="e.g., Maharashtra, Kerala, Karnataka..."
                       value={location}
                       onChange={(e) => setLocation(e.target.value)}
                       className="pl-8"

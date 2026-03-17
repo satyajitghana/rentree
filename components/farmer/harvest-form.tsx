@@ -59,11 +59,11 @@ export function HarvestForm({
 
       if (!res.ok) throw new Error("Failed to record harvest")
 
-      toast.success("Harvest recorded successfully")
+      toast.success("Harvest recorded. Time to share the bounty")
       onOpenChange(false)
       onSuccess?.()
     } catch {
-      toast.error("Something went wrong. Please try again.")
+      toast.error("That didn't go through. Give it another try?")
     } finally {
       setLoading(false)
     }

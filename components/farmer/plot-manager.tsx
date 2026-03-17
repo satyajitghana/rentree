@@ -119,7 +119,7 @@ export function PlotManager({
     { header: "Name", accessor: "name" },
     { header: "Crop", accessor: "cropType" },
     { header: "Size", accessor: "size" },
-    { header: "Price", accessor: (row) => `$${row.farmPrice}` },
+    { header: "Price", accessor: (row) => `₹${row.farmPrice}` },
     {
       header: "Status",
       accessor: (row) => <StatusBadge status={row.status} type="plot" />,
@@ -183,7 +183,7 @@ export function PlotManager({
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="plot-price">Price ($)</Label>
+                  <Label htmlFor="plot-price">Price (₹)</Label>
                   <Input id="plot-price" name="farmPrice" type="number" step="0.01" placeholder="150" defaultValue={editingPlot?.farmPrice} required />
                 </div>
                 <div className="space-y-2">

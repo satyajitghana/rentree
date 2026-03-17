@@ -2,7 +2,8 @@
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
-import { Loader2, CheckCircle2 } from "lucide-react"
+import { Loader2 } from "lucide-react"
+import { PiCheckCircleFill } from "react-icons/pi"
 import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
@@ -13,7 +14,7 @@ import { useCurrentUser } from "@/hooks/use-current-user"
 import { getCart, clearCart, type CartItem } from "@/lib/cart"
 
 const SERVICE_FEE_RATE = 0.08
-const SHIPPING_FLAT = 5.99
+const SHIPPING_FLAT = 99
 
 export function CheckoutForm() {
   const router = useRouter()
@@ -35,15 +36,15 @@ export function CheckoutForm() {
   async function handlePlaceOrder(e: React.FormEvent) {
     e.preventDefault()
     if (!user) {
-      toast.error("Please log in to place an order")
+      toast.error("You'll need to log in first")
       return
     }
     if (items.length === 0) {
-      toast.error("Your cart is empty")
+      toast.error("Your cart is empty — add some produce first")
       return
     }
     if (!address.trim()) {
-      toast.error("Please enter a shipping address")
+      toast.error("Where should we send this? Add a shipping address")
       return
     }
 
@@ -70,8 +71,8 @@ export function CheckoutForm() {
       }
 
       clearCart()
-      toast.success("Order placed successfully!", {
-        icon: <CheckCircle2 className="size-4 text-green-600" />,
+      toast.success("Order placed! Fresh produce is on its way", {
+        icon: <PiCheckCircleFill className="size-4 text-green-600" />,
         description: "You can track it from My Orders",
       })
       router.push("/app/orders")
@@ -94,10 +95,10 @@ export function CheckoutForm() {
               className="flex items-center justify-between text-sm"
             >
               <span className="text-muted-foreground">
-                {item.name} &times; {item.quantity}
+                {item.name} &times; {item.quantity}{item.unit ? ` ${item.unit}` : ""}
               </span>
               <span className="font-medium">
-                ${(item.price * item.quantity).toFixed(2)}
+                ₹{(item.price * item.quantity).toFixed(2)}
               </span>
             </div>
           ))}
@@ -108,15 +109,15 @@ export function CheckoutForm() {
         <div className="space-y-1.5">
           <div className="flex justify-between text-sm">
             <span className="text-muted-foreground">Subtotal</span>
-            <span>${subtotal.toFixed(2)}</span>
+            <span>₹{subtotal.toFixed(2)}</span>
           </div>
           <div className="flex justify-between text-sm">
             <span className="text-muted-foreground">Service fee (8%)</span>
-            <span>${serviceFee.toFixed(2)}</span>
+            <span>₹{serviceFee.toFixed(2)}</span>
           </div>
           <div className="flex justify-between text-sm">
             <span className="text-muted-foreground">Shipping</span>
-            <span>${shipping.toFixed(2)}</span>
+            <span>₹{shipping.toFixed(2)}</span>
           </div>
         </div>
 
@@ -124,7 +125,7 @@ export function CheckoutForm() {
 
         <div className="flex justify-between font-display text-lg font-bold">
           <span>Total</span>
-          <span className="text-primary">${total.toFixed(2)}</span>
+          <span className="text-primary">₹{total.toFixed(2)}</span>
         </div>
       </div>
 
@@ -165,8 +166,8 @@ export function CheckoutForm() {
           </>
         ) : (
           <>
-            <CheckCircle2 className="size-4" />
-            Place Order &mdash; ${total.toFixed(2)}
+            <PiCheckCircleFill className="size-4" />
+            Place Order &mdash; ₹{total.toFixed(2)}
           </>
         )}
       </Button>

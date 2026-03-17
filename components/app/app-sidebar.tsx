@@ -3,24 +3,22 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
+import { ChevronsUpDown, ArrowLeftRight, LogOut } from "lucide-react"
 import {
-  LayoutDashboard,
-  Map,
-  ShoppingBasket,
-  Sparkles,
-  CalendarDays,
-  Package,
-  Truck,
-  Settings,
-  Warehouse,
-  Store,
-  BookOpen,
-  Camera,
-  Apple,
-  ChevronsUpDown,
-  ArrowLeftRight,
-  LogOut,
-} from "lucide-react"
+  PiHouseFill,
+  PiMapPinFill,
+  PiStorefrontFill,
+  PiSparkleFill,
+  PiCalendarCheckFill,
+  PiPackageFill,
+  PiTruckFill,
+  PiGearFill,
+  PiWarehouseFill,
+  PiShoppingBagFill,
+  PiBookOpenFill,
+  PiCameraFill,
+  PiAppleLogoFill,
+} from "react-icons/pi"
 
 import { useCurrentUser } from "@/hooks/use-current-user"
 import { Logo } from "@/components/shared/logo"
@@ -62,23 +60,23 @@ const consumerNav: NavSection[] = [
   {
     label: "Explore",
     items: [
-      { title: "Dashboard", href: "/app", icon: LayoutDashboard },
-      { title: "Browse Farms", href: "/app/farms", icon: Map },
-      { title: "Farm Shop", href: "/app/shop", icon: ShoppingBasket },
-      { title: "Find a Match", href: "/app/match", icon: Sparkles },
+      { title: "Dashboard", href: "/app", icon: PiHouseFill },
+      { title: "Browse Farms", href: "/app/farms", icon: PiMapPinFill },
+      { title: "Farm Shop", href: "/app/shop", icon: PiStorefrontFill },
+      { title: "Find a Match", href: "/app/match", icon: PiSparkleFill },
     ],
   },
   {
     label: "My Activity",
     items: [
-      { title: "My Reservations", href: "/app/reservations", icon: CalendarDays },
-      { title: "My Orders", href: "/app/orders", icon: Package },
-      { title: "Shipments", href: "/app/shipments", icon: Truck },
+      { title: "My Reservations", href: "/app/reservations", icon: PiCalendarCheckFill },
+      { title: "My Orders", href: "/app/orders", icon: PiPackageFill },
+      { title: "Shipments", href: "/app/shipments", icon: PiTruckFill },
     ],
   },
   {
     items: [
-      { title: "Settings", href: "/app/settings", icon: Settings },
+      { title: "Settings", href: "/app/settings", icon: PiGearFill },
     ],
   },
 ]
@@ -87,22 +85,22 @@ const farmerNav: NavSection[] = [
   {
     label: "Farm Management",
     items: [
-      { title: "Dashboard", href: "/app/farmer", icon: LayoutDashboard },
-      { title: "My Farms", href: "/app/farmer/farms", icon: Warehouse },
-      { title: "Shop Management", href: "/app/farmer/shop", icon: Store },
+      { title: "Dashboard", href: "/app/farmer", icon: PiHouseFill },
+      { title: "My Farms", href: "/app/farmer/farms", icon: PiWarehouseFill },
+      { title: "Shop Management", href: "/app/farmer/shop", icon: PiShoppingBagFill },
     ],
   },
   {
     label: "Operations",
     items: [
-      { title: "Reservations", href: "/app/farmer/reservations", icon: BookOpen },
-      { title: "Crop Updates", href: "/app/farmer/updates", icon: Camera },
-      { title: "Harvests", href: "/app/farmer/harvests", icon: Apple },
+      { title: "Reservations", href: "/app/farmer/reservations", icon: PiBookOpenFill },
+      { title: "Crop Updates", href: "/app/farmer/updates", icon: PiCameraFill },
+      { title: "Harvests", href: "/app/farmer/harvests", icon: PiAppleLogoFill },
     ],
   },
   {
     items: [
-      { title: "Settings", href: "/app/settings", icon: Settings },
+      { title: "Settings", href: "/app/settings", icon: PiGearFill },
     ],
   },
 ]
@@ -149,9 +147,9 @@ export function AppSidebar() {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild tooltip="rentree">
-              <Link href={isFarmerView ? "/app/farmer" : "/app"}>
+              <Link href={isFarmerView ? "/app/farmer" : "/app"} className="group-data-[collapsible=icon]:justify-center">
                 <Logo variant="compact" size="sm" />
-                <span className="font-display text-lg font-semibold">
+                <span className="truncate font-display text-lg font-semibold group-data-[collapsible=icon]:hidden">
                   rentree
                 </span>
               </Link>

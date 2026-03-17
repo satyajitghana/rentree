@@ -1,10 +1,12 @@
+import Link from "next/link"
 import { format } from "date-fns"
-import { PackageIcon, TruckIcon } from "lucide-react"
+import { PiPackageFill, PiTruckFill } from "react-icons/pi"
 
 import { getServerUserId } from "@/lib/auth"
 import { getShipments } from "@/lib/db/queries"
 import { PageHeader } from "@/components/shared/page-header"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
 import { StatusBadge } from "@/components/shared/status-badge"
 import {
   Table,
@@ -46,7 +48,7 @@ export default async function ShipmentsPage() {
                 <CardHeader>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <TruckIcon className="size-4 text-muted-foreground" />
+                      <PiTruckFill className="size-4 text-muted-foreground" />
                       <CardTitle className="text-sm">
                         {s.farmName}
                       </CardTitle>
@@ -101,8 +103,11 @@ export default async function ShipmentsPage() {
         ) : (
           <Card>
             <CardContent className="flex flex-col items-center gap-2 py-8 text-center text-sm text-muted-foreground">
-              <PackageIcon className="size-8 text-muted-foreground/40" />
-              <p>No active shipments</p>
+              <PiPackageFill className="size-8 text-muted-foreground/40" />
+              <p>Nothing on the road right now</p>
+              <Button variant="outline" asChild>
+                <Link href="/app/shop">Browse the Shop</Link>
+              </Button>
             </CardContent>
           </Card>
         )}
@@ -157,7 +162,7 @@ export default async function ShipmentsPage() {
         ) : (
           <Card>
             <CardContent className="py-8 text-center text-sm text-muted-foreground">
-              No past deliveries yet.
+              Your first delivery is on its way once you place an order.
             </CardContent>
           </Card>
         )}

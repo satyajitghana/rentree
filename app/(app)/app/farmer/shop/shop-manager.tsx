@@ -131,7 +131,7 @@ export function ShopManager({
     { header: "Unit", accessor: "unit" },
     {
       header: "Price",
-      accessor: (row) => `$${row.pricePerUnit.toFixed(2)}`,
+      accessor: (row) => `₹${row.pricePerUnit.toFixed(2)}`,
     },
     { header: "Stock", accessor: (row) => row.availableQuantity.toString() },
     {
@@ -219,7 +219,7 @@ export function ShopManager({
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="product-price">Price per Unit ($)</Label>
+                  <Label htmlFor="product-price">Price per Unit (₹)</Label>
                   <Input id="product-price" name="pricePerUnit" type="number" step="0.01" placeholder="5.99" defaultValue={editingProduct?.pricePerUnit} required />
                 </div>
                 <div className="space-y-2">

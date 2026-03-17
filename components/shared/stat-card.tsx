@@ -13,6 +13,7 @@ export function StatCard({
   icon,
   trend,
   className,
+  iconClassName,
 }: {
   title: string
   value: string | number
@@ -20,6 +21,7 @@ export function StatCard({
   icon: React.ReactNode
   trend?: { value: number, label: string }
   className?: string
+  iconClassName?: string
 }) {
   return (
     <motion.div
@@ -29,7 +31,10 @@ export function StatCard({
     >
       <Card className={cn(className)}>
         <CardContent className="flex items-start gap-4">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+          <div className={cn(
+            "flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary",
+            iconClassName
+          )}>
             {icon}
           </div>
           <div className="flex-1 space-y-1">

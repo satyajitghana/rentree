@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { toast } from "sonner"
-import { Wheat, Package } from "lucide-react"
+import { PiGrainsFill, PiPackageFill } from "react-icons/pi"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -50,7 +50,7 @@ export function HarvestsManager({
     },
     {
       header: "Amount",
-      accessor: (row) => `$${row.totalAmount.toFixed(2)}`,
+      accessor: (row) => `₹${row.totalAmount.toFixed(2)}`,
     },
     {
       header: "Actions",
@@ -63,7 +63,7 @@ export function HarvestsManager({
               setHarvestOpen(true)
             }}
           >
-            <Wheat className="size-3" />
+            <PiGrainsFill className="size-3" />
             Record Harvest
           </Button>
           <Button
@@ -71,7 +71,7 @@ export function HarvestsManager({
             variant="outline"
             onClick={() => markReady(row.id)}
           >
-            <Package className="size-3" />
+            <PiPackageFill className="size-3" />
             Ready for Pickup
           </Button>
         </div>
@@ -106,7 +106,7 @@ export function HarvestsManager({
       <Card>
         <CardHeader>
           <CardTitle className="font-display flex items-center gap-2">
-            <Wheat className="size-5 text-amber-500" />
+            <PiGrainsFill className="size-5 text-amber-500" />
             Ready for Harvest
           </CardTitle>
         </CardHeader>

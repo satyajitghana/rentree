@@ -12,11 +12,10 @@ export async function GET(
 ) {
   const { id } = await params
 
-  const farmPlots = db
+  const farmPlots = await db
     .select()
     .from(plots)
     .where(eq(plots.farmId, id))
-    .all()
 
   return NextResponse.json(farmPlots)
 }
@@ -31,7 +30,7 @@ export async function POST(
 
     // Handle delete action
     if (body._action === "delete") {
-      db.delete(plots).where(eq(plots.id, body.id)).run()
+      await db.delete(plots).where(eq(plots.id, body.id))
       return NextResponse.json({ success: true })
     }
 
@@ -39,7 +38,7 @@ export async function POST(
 
     // Handle update (if id provided)
     if (body.id) {
-      db.update(plots)
+      await db.update(plots)
         .set({
           name,
           size,
@@ -49,9 +48,8 @@ export async function POST(
           status: status || "available",
         })
         .where(eq(plots.id, body.id))
-        .run()
 
-      const updated = db.select().from(plots).where(eq(plots.id, body.id)).get()
+      const [updated] = await db.select().from(plots).where(eq(plots.id, body.id))
       return NextResponse.json(updated)
     }
 
@@ -77,7 +75,7 @@ export async function POST(
       createdAt: format(new Date(), "yyyy-MM-dd'T'HH:mm:ss"),
     }
 
-    db.insert(plots).values(plot).run()
+    await db.insert(plots).values(plot)
     return NextResponse.json(plot, { status: 201 })
   } catch (error) {
     console.error("Plot operation error:", error)

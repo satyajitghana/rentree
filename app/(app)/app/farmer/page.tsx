@@ -27,11 +27,10 @@ async function getFarmerId() {
 export default async function FarmerDashboardPage() {
   const farmerId = await getFarmerId()
 
-  const farmerFarms = db
+  const farmerFarms = await db
     .select()
     .from(farms)
     .where(eq(farms.farmerId, farmerId))
-    .all()
 
   const farmIds = farmerFarms.map((f) => f.id)
 
@@ -39,23 +38,21 @@ export default async function FarmerDashboardPage() {
   let farmerHarvests: typeof harvests.$inferSelect[] = []
 
   if (farmIds.length > 0) {
-    const farmerPlots = db
+    const farmerPlots = await db
       .select()
       .from(plots)
       .where(inArray(plots.farmId, farmIds))
-      .all()
 
-    const farmerTrees = db
+    const farmerTrees = await db
       .select()
       .from(trees)
       .where(inArray(trees.farmId, farmIds))
-      .all()
 
     const plotIds = farmerPlots.map((p) => p.id)
     const treeIds = farmerTrees.map((t) => t.id)
 
     if (plotIds.length > 0 || treeIds.length > 0) {
-      const allReservations = db.select().from(reservations).all()
+      const allReservations = await db.select().from(reservations)
       farmerReservations = allReservations.filter(
         (r) =>
           (r.plotId && plotIds.includes(r.plotId)) ||
@@ -65,11 +62,10 @@ export default async function FarmerDashboardPage() {
 
     const resIds = farmerReservations.map((r) => r.id)
     if (resIds.length > 0) {
-      farmerHarvests = db
+      farmerHarvests = await db
         .select()
         .from(harvests)
         .where(inArray(harvests.reservationId, resIds))
-        .all()
     }
   }
 
@@ -135,19 +131,19 @@ export default async function FarmerDashboardPage() {
             <CardContent className="space-y-2">
               <Button asChild variant="outline" className="w-full justify-start">
                 <Link href="/app/farmer/farms/new">
-                  <Plus className="size-4" />
+                  <Plus className="size-4 text-emerald-600 dark:text-emerald-400" />
                   Add New Farm
                 </Link>
               </Button>
               <Button asChild variant="outline" className="w-full justify-start">
                 <Link href="/app/farmer/updates">
-                  <FileText className="size-4" />
+                  <FileText className="size-4 text-amber-600 dark:text-amber-400" />
                   Post Crop Update
                 </Link>
               </Button>
               <Button asChild variant="outline" className="w-full justify-start">
                 <Link href="/app/farmer/harvests">
-                  <Wheat className="size-4" />
+                  <Wheat className="size-4 text-teal-600 dark:text-teal-400" />
                   Record Harvest
                 </Link>
               </Button>
@@ -155,6 +151,34 @@ export default async function FarmerDashboardPage() {
           </Card>
         </div>
       </div>
+
+      {activeFarms === 0 && (
+        <Card>
+          <CardContent className="p-6">
+            <h3 className="font-display text-lg font-semibold">Get Started</h3>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Set up your farm in three easy steps
+            </p>
+            <div className="mt-4 space-y-3">
+              <div className="flex items-center gap-3 text-sm">
+                <div className="flex size-6 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">1</div>
+                <span>Add your first farm</span>
+              </div>
+              <div className="flex items-center gap-3 text-sm text-muted-foreground">
+                <div className="flex size-6 items-center justify-center rounded-full bg-muted text-xs font-bold">2</div>
+                <span>Create plots or register trees</span>
+              </div>
+              <div className="flex items-center gap-3 text-sm text-muted-foreground">
+                <div className="flex size-6 items-center justify-center rounded-full bg-muted text-xs font-bold">3</div>
+                <span>Start accepting reservations</span>
+              </div>
+            </div>
+            <Button className="mt-4" size="sm" asChild>
+              <Link href="/app/farmer/farms/new">Add Your First Farm</Link>
+            </Button>
+          </CardContent>
+        </Card>
+      )}
 
       <Card>
         <CardHeader>
@@ -223,7 +247,7 @@ export default async function FarmerDashboardPage() {
               readyToHarvest.length === 0 &&
               growing.length === 0 && (
                 <p className="py-4 text-center text-sm text-muted-foreground">
-                  No pending actions. You&apos;re all caught up!
+                  All caught up. Your crops are doing the work.
                 </p>
               )}
           </div>

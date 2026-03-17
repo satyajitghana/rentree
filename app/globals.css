@@ -126,4 +126,155 @@
   html {
     @apply font-sans;
     }
+  button,
+  [role="button"],
+  a,
+  select,
+  label[for],
+  input[type="checkbox"],
+  input[type="radio"],
+  [tabindex]:not([tabindex="-1"]) {
+    cursor: pointer;
+  }
+}
+
+/* ─── Scroll-driven animations (progressive enhancement) ─── */
+
+@supports (animation-timeline: scroll()) {
+  @keyframes hero-parallax {
+    from { transform: translateY(0); }
+    to { transform: translateY(-80px); }
+  }
+
+  .hero-image-parallax {
+    animation: hero-parallax linear;
+    animation-timeline: scroll();
+    animation-range: 0vh 100vh;
+  }
+
+  @keyframes section-reveal {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .scroll-reveal {
+    animation: section-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+
+  @keyframes fade-slide-left {
+    from { opacity: 0; transform: translateX(-40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes fade-slide-right {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .scroll-slide-left {
+    animation: fade-slide-left linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+
+  .scroll-slide-right {
+    animation: fade-slide-right linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+
+  /* CTA gradient shifts with scroll */
+  @keyframes cta-gradient-shift {
+    from { --cta-hue: 145deg; }
+    to { --cta-hue: 160deg; }
+  }
+
+  .cta-gradient-scroll {
+    animation: cta-gradient-shift linear;
+    animation-timeline: scroll();
+    background: linear-gradient(135deg, oklch(0.40 0.10 var(--cta-hue)), oklch(0.30 0.08 var(--cta-hue)));
+  }
+
+  /* Vine draw-on-scroll */
+  @keyframes draw-vine {
+    to { stroke-dashoffset: 0; }
+  }
+
+  .vine-draw {
+    stroke-dasharray: var(--path-length);
+    stroke-dashoffset: var(--path-length);
+    animation: draw-vine linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 60%;
+  }
+
+  /* Node dots appear as vine reaches them */
+  @keyframes dot-appear {
+    from { opacity: 0; r: 0; }
+    to { opacity: 1; r: 5; }
+  }
+
+  @keyframes dot-pulse {
+    0% { r: 5; }
+    50% { r: 7; }
+    100% { r: 5; }
+  }
+
+  .vine-dot {
+    opacity: 0;
+    animation: dot-appear 0.001s linear both, dot-pulse 0.6s ease-out 0.001s 1;
+    animation-timeline: view(), auto;
+    animation-range: entry calc(10% + var(--dot-delay, 0%)) entry calc(12% + var(--dot-delay, 0%)), auto;
+  }
+}
+
+/* Organic gradient shift — animated with @property */
+@property --cta-hue {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 150deg;
+}
+
+@keyframes hue-drift {
+  0%   { --cta-hue: 145deg; }
+  50%  { --cta-hue: 155deg; }
+  100% { --cta-hue: 145deg; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-image-parallax,
+  .scroll-reveal,
+  .scroll-slide-left,
+  .scroll-slide-right,
+  .vine-draw,
+  .vine-dot {
+    animation: none !important;
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
+
+/* Drifting leaves animation for CTA */
+@keyframes leaf-drift {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(-100px) rotate(45deg); opacity: 0; }
+}
+
+.leaf-drift {
+  animation: leaf-drift 8s ease-in-out infinite;
+}
+
+.leaf-drift-delayed {
+  animation: leaf-drift 10s ease-in-out infinite;
+  animation-delay: 3s;
+}
+
+.leaf-drift-slow {
+  animation: leaf-drift 12s ease-in-out infinite;
+  animation-delay: 5s;
 }

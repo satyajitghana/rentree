@@ -81,23 +81,23 @@ export function TreeCard({ tree, onRent }: TreeCardProps) {
         <div className="space-y-1 rounded-lg bg-muted/50 p-3 text-sm">
           <div className="flex justify-between">
             <span className="text-muted-foreground">Farm price</span>
-            <span>${tree.farmPrice.toLocaleString()}</span>
+            <span>₹{tree.farmPrice.toLocaleString()}</span>
           </div>
           <div className="flex justify-between">
             <span className="text-muted-foreground">Service fee</span>
-            <span>${tree.serviceFee.toLocaleString()}</span>
+            <span>₹{tree.serviceFee.toLocaleString()}</span>
           </div>
           <div className="flex justify-between">
             <span className="text-muted-foreground">Shipping est.</span>
-            <span>${tree.shippingEstimate.toLocaleString()}</span>
+            <span>₹{tree.shippingEstimate.toLocaleString()}</span>
           </div>
           <div className="flex justify-between border-t pt-1 font-medium">
             <span>Per season</span>
-            <span>${tree.pricePerSeason.toLocaleString()}</span>
+            <span>₹{tree.pricePerSeason.toLocaleString()}</span>
           </div>
           <div className="flex justify-between text-primary">
             <span className="font-medium">Deposit due now</span>
-            <span className="font-semibold">${tree.depositAmount.toLocaleString()}</span>
+            <span className="font-semibold">₹{tree.depositAmount.toLocaleString()}</span>
           </div>
         </div>
       </CardContent>

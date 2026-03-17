@@ -60,11 +60,11 @@ export function FarmForm({
 
       if (!res.ok) throw new Error("Failed to save farm")
 
-      toast.success(mode === "edit" ? "Farm updated successfully" : "Farm created successfully")
+      toast.success(mode === "edit" ? "Farm details updated" : "Your farm is live! Welcome aboard")
       router.push("/app/farmer/farms")
       router.refresh()
     } catch {
-      toast.error("Something went wrong. Please try again.")
+      toast.error("That didn't go through. Give it another try?")
     } finally {
       setLoading(false)
     }

@@ -12,11 +12,10 @@ export async function GET(
 ) {
   const { id } = await params
 
-  const farmTrees = db
+  const farmTrees = await db
     .select()
     .from(trees)
     .where(eq(trees.farmId, id))
-    .all()
 
   return NextResponse.json(farmTrees)
 }
@@ -31,7 +30,7 @@ export async function POST(
 
     // Handle delete action
     if (body._action === "delete") {
-      db.delete(trees).where(eq(trees.id, body.id)).run()
+      await db.delete(trees).where(eq(trees.id, body.id))
       return NextResponse.json({ success: true })
     }
 
@@ -58,7 +57,7 @@ export async function POST(
       createdAt: format(new Date(), "yyyy-MM-dd'T'HH:mm:ss"),
     }
 
-    db.insert(trees).values(tree).run()
+    await db.insert(trees).values(tree)
     return NextResponse.json(tree, { status: 201 })
   } catch (error) {
     console.error("Tree operation error:", error)

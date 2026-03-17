@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { MapPinIcon, StarIcon, LeafIcon } from "lucide-react"
+import { PiMapPinFill, PiStarFill, PiLeafFill } from "react-icons/pi"
 
 import { cn } from "@/lib/utils"
 import { Card, CardContent } from "@/components/ui/card"
@@ -46,7 +46,7 @@ export function FarmCard({
           />
           {farm.isOrganic && (
             <Badge className="absolute top-3 left-3 bg-green-600 text-white">
-              <LeafIcon className="size-3" />
+              <PiLeafFill className="size-3" />
               Organic
             </Badge>
           )}
@@ -58,7 +58,7 @@ export function FarmCard({
             </h3>
             {farm.rating != null && farm.rating > 0 && (
               <div className="flex shrink-0 items-center gap-1 text-sm">
-                <StarIcon className="size-3.5 fill-amber-400 text-amber-400" />
+                <PiStarFill className="size-3.5 fill-amber-400 text-amber-400" />
                 <span className="font-medium">{farm.rating.toFixed(1)}</span>
                 {farm.reviewCount != null && farm.reviewCount > 0 && (
                   <span className="text-muted-foreground">
@@ -70,7 +70,7 @@ export function FarmCard({
           </div>
 
           <div className="flex items-center gap-1 text-sm text-muted-foreground">
-            <MapPinIcon className="size-3.5 shrink-0" />
+            <PiMapPinFill className="size-3.5 shrink-0" />
             <span className="truncate">{farm.location}</span>
           </div>
 
@@ -87,7 +87,7 @@ export function FarmCard({
             </span>
             {minPrice != null && (
               <span className="font-medium text-primary">
-                From ${minPrice.toLocaleString()}
+                From ₹{minPrice.toLocaleString()}
               </span>
             )}
           </div>

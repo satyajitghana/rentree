@@ -1,7 +1,8 @@
 import { eq, inArray } from "drizzle-orm"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { Pencil, MapPin, Star, Leaf } from "lucide-react"
+import { Pencil } from "lucide-react"
+import { PiMapPinFill, PiStarFill, PiLeafFill } from "react-icons/pi"
 
 import { db } from "@/lib/db"
 import { farms, plots, trees, reservations } from "@/lib/db/schema"
@@ -19,18 +20,18 @@ export default async function ManageFarmPage({
 }) {
   const { id } = await params
 
-  const farm = db.select().from(farms).where(eq(farms.id, id)).get()
+  const [farm] = await db.select().from(farms).where(eq(farms.id, id))
   if (!farm) return notFound()
 
-  const farmPlots = db.select().from(plots).where(eq(plots.farmId, id)).all()
-  const farmTrees = db.select().from(trees).where(eq(trees.farmId, id)).all()
+  const farmPlots = await db.select().from(plots).where(eq(plots.farmId, id))
+  const farmTrees = await db.select().from(trees).where(eq(trees.farmId, id))
 
   const plotIds = farmPlots.map((p) => p.id)
   const treeIds = farmTrees.map((t) => t.id)
 
   let farmReservations: (typeof reservations.$inferSelect)[] = []
   if (plotIds.length > 0 || treeIds.length > 0) {
-    const allRes = db.select().from(reservations).all()
+    const allRes = await db.select().from(reservations)
     farmReservations = allRes.filter(
       (r) =>
         (r.plotId && plotIds.includes(r.plotId)) ||
@@ -51,7 +52,7 @@ export default async function ManageFarmPage({
       <PageHeader title={farm.name} description="Manage your farm, plots, trees, and reservations">
         <Button asChild variant="outline" size="sm">
           <Link href={`/app/farmer/farms/${id}/canopy`}>
-            <Leaf className="size-4" />
+            <PiLeafFill className="size-4" />
             Canopy Dashboard
           </Link>
         </Button>
@@ -76,7 +77,7 @@ export default async function ManageFarmPage({
           )}
           <div className="flex-1 space-y-2">
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <MapPin className="size-4" />
+              <PiMapPinFill className="size-4" />
               {farm.location}
             </div>
             <p className="text-sm text-muted-foreground">{farm.description}</p>
@@ -89,7 +90,7 @@ export default async function ManageFarmPage({
               )}
               {farm.rating !== null && farm.rating > 0 && (
                 <Badge variant="outline" className="flex items-center gap-1">
-                  <Star className="size-3 fill-amber-400 text-amber-400" />
+                  <PiStarFill className="size-3 fill-amber-400 text-amber-400" />
                   {farm.rating.toFixed(1)}
                 </Badge>
               )}

@@ -1,6 +1,8 @@
+import Link from "next/link"
 import { getServerUserId } from "@/lib/auth"
 import { getUserReservations } from "@/lib/db/queries"
 import { PageHeader } from "@/components/shared/page-header"
+import { Button } from "@/components/ui/button"
 import { ReservationCard } from "@/components/reservations/reservation-card"
 import { ReservationTabs } from "./reservation-tabs"
 
@@ -30,8 +32,11 @@ export default async function ReservationsPage({ searchParams }: PageProps) {
           ))}
         </div>
       ) : (
-        <div className="py-16 text-center text-sm text-muted-foreground">
+        <div className="flex flex-col items-center gap-3 py-16 text-center text-sm text-muted-foreground">
           No reservations found{status !== "all" ? ` with status "${status}"` : ""}.
+          <Button variant="outline" asChild>
+            <Link href="/app/farms">Browse Farms</Link>
+          </Button>
         </div>
       )}
     </div>

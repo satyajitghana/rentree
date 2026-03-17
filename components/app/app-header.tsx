@@ -3,20 +3,20 @@
 import * as React from "react"
 import { usePathname, useRouter } from "next/navigation"
 import Link from "next/link"
+import { Moon, Sun, Search } from "lucide-react"
 import {
-  Moon,
-  Sun,
-  Search,
-  LayoutDashboard,
-  Sprout,
-  Store,
-  Sparkles,
-  CalendarCheck,
-  Package,
-  Truck,
-  Settings,
-  Wheat,
-} from "lucide-react"
+  PiHouseFill,
+  PiMapPinFill,
+  PiStorefrontFill,
+  PiSparkleFill,
+  PiCalendarCheckFill,
+  PiPackageFill,
+  PiTruckFill,
+  PiGearFill,
+  PiWarehouseFill,
+  PiShoppingBagFill,
+  PiGrainsFill,
+} from "react-icons/pi"
 import { useTheme } from "next-themes"
 
 import { SidebarTrigger } from "@/components/ui/sidebar"
@@ -90,24 +90,24 @@ function generateBreadcrumbs(pathname: string) {
 }
 
 const consumerNav = [
-  { label: "Dashboard", href: "/app", icon: LayoutDashboard },
-  { label: "Browse Farms", href: "/app/farms", icon: Sprout },
-  { label: "Farm Shop", href: "/app/shop", icon: Store },
-  { label: "Find a Match", href: "/app/match", icon: Sparkles },
-  { label: "My Reservations", href: "/app/reservations", icon: CalendarCheck },
-  { label: "My Orders", href: "/app/orders", icon: Package },
-  { label: "Shipments", href: "/app/shipments", icon: Truck },
-  { label: "Settings", href: "/app/settings", icon: Settings },
+  { label: "Dashboard", href: "/app", icon: PiHouseFill },
+  { label: "Browse Farms", href: "/app/farms", icon: PiMapPinFill },
+  { label: "Farm Shop", href: "/app/shop", icon: PiStorefrontFill },
+  { label: "Find a Match", href: "/app/match", icon: PiSparkleFill },
+  { label: "My Reservations", href: "/app/reservations", icon: PiCalendarCheckFill },
+  { label: "My Orders", href: "/app/orders", icon: PiPackageFill },
+  { label: "Shipments", href: "/app/shipments", icon: PiTruckFill },
+  { label: "Settings", href: "/app/settings", icon: PiGearFill },
 ]
 
 const farmerNav = [
-  { label: "Farmer Dashboard", href: "/app/farmer", icon: LayoutDashboard },
-  { label: "My Farms", href: "/app/farmer/farms", icon: Sprout },
-  { label: "Shop Management", href: "/app/farmer/shop", icon: Store },
-  { label: "Reservations", href: "/app/farmer/reservations", icon: CalendarCheck },
-  { label: "Crop Updates", href: "/app/farmer/updates", icon: Wheat },
-  { label: "Harvests", href: "/app/farmer/harvests", icon: Package },
-  { label: "Settings", href: "/app/settings", icon: Settings },
+  { label: "Farmer Dashboard", href: "/app/farmer", icon: PiHouseFill },
+  { label: "My Farms", href: "/app/farmer/farms", icon: PiWarehouseFill },
+  { label: "Shop Management", href: "/app/farmer/shop", icon: PiShoppingBagFill },
+  { label: "Reservations", href: "/app/farmer/reservations", icon: PiCalendarCheckFill },
+  { label: "Crop Updates", href: "/app/farmer/updates", icon: PiGrainsFill },
+  { label: "Harvests", href: "/app/farmer/harvests", icon: PiPackageFill },
+  { label: "Settings", href: "/app/settings", icon: PiGearFill },
 ]
 
 export function AppHeader() {

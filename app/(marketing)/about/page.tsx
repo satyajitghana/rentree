@@ -2,28 +2,28 @@
 
 import Image from "next/image"
 import { motion } from "motion/react"
-import { EyeIcon, LeafIcon, UsersIcon } from "lucide-react"
+import { PiEyeFill, PiLeafFill, PiUsersFill } from "react-icons/pi"
 
 import { Card, CardContent } from "@/components/ui/card"
 import { farmHeroes } from "@/lib/unsplash"
 
 const values = [
   {
-    icon: EyeIcon,
+    icon: PiEyeFill,
     title: "Transparency",
     description:
       "Every step of the journey is visible. From planting to harvesting, you see exactly what happens to your food with QR-verified provenance.",
     color: "bg-primary/10 text-primary",
   },
   {
-    icon: LeafIcon,
+    icon: PiLeafFill,
     title: "Sustainability",
     description:
       "We partner only with certified organic farms. Shorter supply chains mean less waste, fewer emissions, and fresher food on your table.",
     color: "bg-green-100 text-green-700",
   },
   {
-    icon: UsersIcon,
+    icon: PiUsersFill,
     title: "Community",
     description:
       "We believe food connects people. Rentree builds direct relationships between families and the farmers who feed them.",

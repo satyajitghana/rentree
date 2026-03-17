@@ -1,6 +1,5 @@
 "use client"
 
-import Image from "next/image"
 import { motion } from "motion/react"
 import { PiQuotesFill } from "react-icons/pi"
 
@@ -11,22 +10,22 @@ const testimonials = [
   {
     quote:
       "The tomatoes from Green Valley were unlike anything from the store. Watching them grow made it so special.",
-    name: "Alex Chen",
-    title: "Home Cook",
+    name: "Kavita Joshi",
+    title: "Home Cook, Delhi",
     avatar: farmerPortraits[1],
   },
   {
     quote:
       "Rentree changed my farm's economics. I know my produce is sold before I even plant.",
-    name: "Priya Sharma",
-    title: "Green Valley Farm",
+    name: "Rohan Patil",
+    title: "Green Valley Farm, Pune",
     avatar: farmerPortraits[5],
   },
   {
     quote:
       "I rent three mango trees. My kids love checking the weekly updates!",
-    name: "Sarah Kim",
-    title: "Austin, TX",
+    name: "Priya Sharma",
+    title: "Mumbai, Maharashtra",
     avatar: farmerPortraits[3],
   },
 ] as const
@@ -51,16 +50,21 @@ export function TestimonialsSection() {
             <motion.div
               key={testimonial.name}
               initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.5,
-                delay: i * 0.15,
-                ease: "easeOut",
-              }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              whileHover={{ y: -6 }}
+              transition={{ type: "spring", stiffness: 120, damping: 18, delay: i * 0.12 }}
             >
               <Card className="h-full border-0 shadow-sm transition-shadow duration-300 hover:shadow-md">
                 <CardContent className="flex h-full flex-col p-6">
-                  <PiQuotesFill className="size-8 text-primary/30" />
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.5, rotate: -10 }}
+                    whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ type: "spring", stiffness: 200, damping: 15, delay: 0.1 + i * 0.12 }}
+                  >
+                    <PiQuotesFill className="size-8 text-primary/30" />
+                  </motion.div>
 
                   <blockquote className="mt-4 flex-1 text-base leading-relaxed text-foreground/90">
                     &ldquo;{testimonial.quote}&rdquo;
@@ -68,12 +72,10 @@ export function TestimonialsSection() {
 
                   <div className="mt-6 flex items-center gap-3 border-t border-border/50 pt-4">
                     <div className="relative size-10 overflow-hidden rounded-full">
-                      <Image
+                      <img
                         src={testimonial.avatar}
                         alt={testimonial.name}
-                        fill
-                        className="object-cover"
-                        sizes="40px"
+                        className="absolute inset-0 size-full object-cover"
                       />
                     </div>
                     <div>

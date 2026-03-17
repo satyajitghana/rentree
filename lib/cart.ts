@@ -5,6 +5,7 @@ export type CartItem = {
   quantity: number
   image?: string
   farmName: string
+  unit?: string
 }
 
 const CART_KEY = "rentree-cart"

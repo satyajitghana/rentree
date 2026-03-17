@@ -25,11 +25,11 @@ export function FarmerRevenueChart({
       <BarChart data={data} accessibilityLayer>
         <CartesianGrid vertical={false} strokeDasharray="3 3" />
         <XAxis dataKey="month" tickLine={false} axisLine={false} />
-        <YAxis tickLine={false} axisLine={false} tickFormatter={(v) => `$${v}`} />
+        <YAxis tickLine={false} axisLine={false} tickFormatter={(v) => `₹${v}`} />
         <ChartTooltip
           content={
             <ChartTooltipContent
-              formatter={(value) => `$${Number(value).toLocaleString()}`}
+              formatter={(value) => `₹${Number(value).toLocaleString()}`}
             />
           }
         />

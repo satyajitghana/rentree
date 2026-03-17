@@ -1,10 +1,10 @@
 "use client"
 
 import * as React from "react"
-import Image from "next/image"
 import Link from "next/link"
+import { motion } from "motion/react"
 import Autoplay from "embla-carousel-autoplay"
-import { MapPinIcon, StarIcon } from "lucide-react"
+import { PiMapPinFill, PiStarFill } from "react-icons/pi"
 
 import {
   Carousel,
@@ -18,45 +18,45 @@ import { farmHeroes } from "@/lib/unsplash"
 
 const farms = [
   {
-    name: "Green Valley Farm",
-    location: "Napa Valley, CA",
+    name: "Green Valley Organic Farm",
+    location: "Pune, Maharashtra",
     rating: 4.9,
-    price: 89,
+    price: 4500,
     image: farmHeroes[0],
   },
   {
-    name: "Sunrise Orchards",
-    location: "Hood River, OR",
+    name: "Sahyadri Orchards",
+    location: "Ratnagiri, Maharashtra",
     rating: 4.8,
-    price: 65,
+    price: 3500,
     image: farmHeroes[1],
   },
   {
-    name: "Meadow Creek Ranch",
-    location: "Fredericksburg, TX",
+    name: "Nilgiri Hills Estate",
+    location: "Ooty, Tamil Nadu",
     rating: 4.9,
-    price: 72,
+    price: 5000,
     image: farmHeroes[2],
   },
   {
-    name: "Blue Ridge Organics",
-    location: "Asheville, NC",
+    name: "Coorg Valley Orchard",
+    location: "Coorg, Karnataka",
     rating: 4.7,
-    price: 55,
+    price: 4000,
     image: farmHeroes[3],
   },
   {
-    name: "Golden Terrace Farm",
-    location: "Bali, Indonesia",
+    name: "Munnar Tea & Spice Gardens",
+    location: "Munnar, Kerala",
     rating: 5.0,
-    price: 45,
+    price: 2500,
     image: farmHeroes[4],
   },
   {
-    name: "Heritage Vineyards",
-    location: "Sonoma, CA",
+    name: "Konkan Citrus Grove",
+    location: "Sindhudurg, Maharashtra",
     rating: 4.8,
-    price: 95,
+    price: 8000,
     image: farmHeroes[5],
   },
 ] as const
@@ -76,7 +76,7 @@ export function FeaturedFarmsCarousel() {
         </div>
 
         {/* Carousel */}
-        <div className="mt-12">
+        <div className="scroll-reveal mt-12">
           <Carousel
             opts={{
               align: "start",
@@ -97,52 +97,55 @@ export function FeaturedFarmsCarousel() {
                   key={farm.name}
                   className="basis-full pl-4 sm:basis-1/2 lg:basis-1/3"
                 >
-                  <Card className="overflow-hidden border-0 shadow-sm transition-shadow hover:shadow-md">
-                    {/* Farm image */}
-                    <div className="relative aspect-[4/3] w-full overflow-hidden">
-                      <Image
-                        src={farm.image}
-                        alt={farm.name}
-                        fill
-                        className="object-cover transition-transform duration-500 hover:scale-105"
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      />
-                      {/* Organic badge */}
-                      <div className="absolute top-3 left-3 rounded-full bg-green-600 px-2.5 py-1 text-xs font-semibold text-white shadow-sm">
-                        100% Organic
-                      </div>
-                    </div>
-
-                    <CardContent className="p-4">
-                      <h3 className="font-display text-lg font-semibold text-foreground">
-                        {farm.name}
-                      </h3>
-
-                      <div className="mt-1.5 flex items-center gap-1 text-sm text-muted-foreground">
-                        <MapPinIcon className="size-3.5" />
-                        {farm.location}
+                  <motion.div
+                    whileHover={{ y: -6, scale: 1.02 }}
+                    transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                  >
+                    <Card className="overflow-hidden border-0 shadow-sm transition-shadow hover:shadow-md">
+                      {/* Farm image */}
+                      <div className="relative aspect-[4/3] w-full overflow-hidden">
+                        <img
+                          src={farm.image}
+                          alt={farm.name}
+                          className="absolute inset-0 size-full object-cover transition-transform duration-500 hover:scale-105"
+                        />
+                        {/* Organic badge */}
+                        <div className="absolute top-3 left-3 rounded-full bg-green-600 px-2.5 py-1 text-xs font-semibold text-white shadow-sm">
+                          100% Organic
+                        </div>
                       </div>
 
-                      <div className="mt-3 flex items-center justify-between">
-                        <div className="flex items-center gap-1">
-                          <StarIcon className="size-4 fill-amber-400 text-amber-400" />
-                          <span className="text-sm font-medium">
-                            {farm.rating}
+                      <CardContent className="p-4">
+                        <h3 className="font-display text-lg font-semibold text-foreground">
+                          {farm.name}
+                        </h3>
+
+                        <div className="mt-1.5 flex items-center gap-1 text-sm text-muted-foreground">
+                          <PiMapPinFill className="size-3.5" />
+                          {farm.location}
+                        </div>
+
+                        <div className="mt-3 flex items-center justify-between">
+                          <div className="flex items-center gap-1">
+                            <PiStarFill className="size-4 fill-amber-400 text-amber-400" />
+                            <span className="text-sm font-medium">
+                              {farm.rating}
+                            </span>
+                          </div>
+                          <span className="text-sm font-semibold text-foreground">
+                            From ₹{farm.price.toLocaleString()}/season
                           </span>
                         </div>
-                        <span className="text-sm font-semibold text-foreground">
-                          From ${farm.price}/season
-                        </span>
-                      </div>
 
-                      <Link
-                        href="/farms"
-                        className="mt-3 inline-flex text-sm font-medium text-primary transition-colors hover:text-primary/80"
-                      >
-                        View Farm &rarr;
-                      </Link>
-                    </CardContent>
-                  </Card>
+                        <Link
+                          href="/farms"
+                          className="mt-3 inline-flex text-sm font-medium text-primary transition-colors hover:text-primary/80"
+                        >
+                          View Farm &rarr;
+                        </Link>
+                      </CardContent>
+                    </Card>
+                  </motion.div>
                 </CarouselItem>
               ))}
             </CarouselContent>

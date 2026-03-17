@@ -76,23 +76,23 @@ export function PlotCard({ plot, onReserve }: PlotCardProps) {
         <div className="space-y-1 rounded-lg bg-muted/50 p-3 text-sm">
           <div className="flex justify-between">
             <span className="text-muted-foreground">Farm price</span>
-            <span>${plot.farmPrice.toLocaleString()}</span>
+            <span>₹{plot.farmPrice.toLocaleString()}</span>
           </div>
           <div className="flex justify-between">
             <span className="text-muted-foreground">Service fee</span>
-            <span>${plot.serviceFee.toLocaleString()}</span>
+            <span>₹{plot.serviceFee.toLocaleString()}</span>
           </div>
           <div className="flex justify-between">
             <span className="text-muted-foreground">Shipping est.</span>
-            <span>${plot.shippingEstimate.toLocaleString()}</span>
+            <span>₹{plot.shippingEstimate.toLocaleString()}</span>
           </div>
           <div className="flex justify-between border-t pt-1 font-medium">
             <span>Total</span>
-            <span>${plot.priceTotal.toLocaleString()}</span>
+            <span>₹{plot.priceTotal.toLocaleString()}</span>
           </div>
           <div className="flex justify-between text-primary">
             <span className="font-medium">Deposit due now</span>
-            <span className="font-semibold">${plot.depositAmount.toLocaleString()}</span>
+            <span className="font-semibold">₹{plot.depositAmount.toLocaleString()}</span>
           </div>
         </div>
       </CardContent>

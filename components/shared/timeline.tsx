@@ -1,6 +1,7 @@
 "use client"
 
-import { AlertTriangleIcon, CheckIcon } from "lucide-react"
+import { CheckIcon } from "lucide-react"
+import { PiWarningFill } from "react-icons/pi"
 import { motion } from "motion/react"
 
 import { cn } from "@/lib/utils"
@@ -36,7 +37,7 @@ function TimelineDot({ status = "upcoming" }: { status?: TimelineItem["status"] 
   if (status === "issue") {
     return (
       <div className="flex size-6 shrink-0 items-center justify-center rounded-full bg-amber-500 text-white">
-        <AlertTriangleIcon className="size-3.5" />
+        <PiWarningFill className="size-3.5" />
       </div>
     )
   }

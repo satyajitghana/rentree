@@ -110,7 +110,7 @@ export async function POST(request: NextRequest) {
       createdAt: format(new Date(), "yyyy-MM-dd'T'HH:mm:ss"),
     }
 
-    db.insert(products).values(product).run()
+    await db.insert(products).values(product)
     return NextResponse.json(product, { status: 201 })
   } catch (error) {
     console.error("Create product error:", error)

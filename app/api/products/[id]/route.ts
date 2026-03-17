@@ -10,7 +10,7 @@ export async function GET(
 ) {
   const { id } = await params
 
-  const product = db.select().from(products).where(eq(products.id, id)).get()
+  const [product] = await db.select().from(products).where(eq(products.id, id))
   if (!product) {
     return NextResponse.json({ error: "Product not found" }, { status: 404 })
   }
@@ -53,9 +53,9 @@ export async function PUT(
     if (status) updates.status = status
     if (image !== undefined) updates.image = image || null
 
-    db.update(products).set(updates).where(eq(products.id, id)).run()
+    await db.update(products).set(updates).where(eq(products.id, id))
 
-    const updated = db.select().from(products).where(eq(products.id, id)).get()
+    const [updated] = await db.select().from(products).where(eq(products.id, id))
     return NextResponse.json(updated)
   } catch (error) {
     console.error("Update product error:", error)
@@ -73,7 +73,7 @@ export async function DELETE(
   try {
     const { id } = await params
 
-    db.delete(products).where(eq(products.id, id)).run()
+    await db.delete(products).where(eq(products.id, id))
     return NextResponse.json({ success: true })
   } catch (error) {
     console.error("Delete product error:", error)

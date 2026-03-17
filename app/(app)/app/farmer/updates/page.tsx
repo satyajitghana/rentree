@@ -1,5 +1,6 @@
 import { cookies } from "next/headers"
 import { eq, inArray } from "drizzle-orm"
+import { PiPlantFill } from "react-icons/pi"
 
 import { db } from "@/lib/db"
 import {
@@ -22,11 +23,10 @@ async function getFarmerId() {
 export default async function FarmerUpdatesPage() {
   const farmerId = await getFarmerId()
 
-  const farmerFarms = db
+  const farmerFarms = await db
     .select()
     .from(farms)
     .where(eq(farms.farmerId, farmerId))
-    .all()
 
   const farmIds = farmerFarms.map((f) => f.id)
 
@@ -34,8 +34,8 @@ export default async function FarmerUpdatesPage() {
   let recentUpdates: (typeof cropUpdates.$inferSelect)[] = []
 
   if (farmIds.length > 0) {
-    const farmerPlots = db.select().from(plots).where(inArray(plots.farmId, farmIds)).all()
-    const farmerTrees = db.select().from(trees).where(inArray(trees.farmId, farmIds)).all()
+    const farmerPlots = await db.select().from(plots).where(inArray(plots.farmId, farmIds))
+    const farmerTrees = await db.select().from(trees).where(inArray(trees.farmId, farmIds))
 
     const plotIds = farmerPlots.map((p) => p.id)
     const treeIds = farmerTrees.map((t) => t.id)
@@ -43,7 +43,7 @@ export default async function FarmerUpdatesPage() {
     const treeMap = Object.fromEntries(farmerTrees.map((t) => [t.id, t]))
 
     if (plotIds.length > 0 || treeIds.length > 0) {
-      const allRes = db.select().from(reservations).all()
+      const allRes = await db.select().from(reservations)
       farmerReservations = allRes.filter(
         (r) =>
           (r.plotId && plotIds.includes(r.plotId)) ||
@@ -53,11 +53,10 @@ export default async function FarmerUpdatesPage() {
 
     const resIds = farmerReservations.map((r) => r.id)
     if (resIds.length > 0) {
-      recentUpdates = db
+      recentUpdates = (await db
         .select()
         .from(cropUpdates)
-        .where(inArray(cropUpdates.reservationId, resIds))
-        .all()
+        .where(inArray(cropUpdates.reservationId, resIds)))
         .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
         .slice(0, 20)
     }
@@ -89,16 +88,14 @@ export default async function FarmerUpdatesPage() {
           <CardContent>
             {recentUpdates.length === 0 ? (
               <p className="py-8 text-center text-sm text-muted-foreground">
-                No updates posted yet
+                No updates yet. Your customers are waiting to see how their crops are doing.
               </p>
             ) : (
               <div className="space-y-4">
                 {recentUpdates.map((update) => (
                   <div key={update.id} className="flex gap-3 border-b pb-3 last:border-0">
-                    <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                      <span className="text-xs font-bold">
-                        {update.growthPercentage ?? 0}%
-                      </span>
+                    <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 dark:bg-emerald-950/30 dark:text-emerald-400">
+                      <PiPlantFill className="size-4" />
                     </div>
                     <div className="flex-1 space-y-1">
                       <div className="flex items-center gap-2">

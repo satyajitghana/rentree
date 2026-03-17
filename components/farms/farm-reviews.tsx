@@ -1,4 +1,4 @@
-import { StarIcon } from "lucide-react"
+import { PiStarFill } from "react-icons/pi"
 import { format } from "date-fns"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -24,7 +24,7 @@ function Stars({ rating, max = 5 }: { rating: number, max?: number }) {
   return (
     <div className="flex items-center gap-0.5">
       {Array.from({ length: max }, (_, i) => (
-        <StarIcon
+        <PiStarFill
           key={i}
           className={`size-3.5 ${
             i < rating

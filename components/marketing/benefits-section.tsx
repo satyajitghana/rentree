@@ -1,7 +1,8 @@
 "use client"
 
+import * as React from "react"
 import { motion } from "motion/react"
-import { CheckCircleIcon } from "lucide-react"
+import { PiCheckCircleFill } from "react-icons/pi"
 
 const consumerBenefits = [
   "Know exactly where your food comes from",
@@ -19,7 +20,22 @@ const farmerBenefits = [
   "Build a loyal community",
 ] as const
 
+function useScrollDrivenSupport() {
+  const [supported, setSupported] = React.useState(false)
+  React.useEffect(() => {
+    if (
+      typeof CSS !== "undefined" &&
+      CSS.supports?.("animation-timeline", "scroll()")
+    ) {
+      setSupported(true)
+    }
+  }, [])
+  return supported
+}
+
 export function BenefitsSection() {
+  const scrollDriven = useScrollDrivenSupport()
+
   return (
     <section className="py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -36,10 +52,12 @@ export function BenefitsSection() {
         <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-2">
           {/* For You (Consumer) */}
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="rounded-2xl border border-green-200/60 bg-emerald-50 p-8 dark:border-emerald-800/40 dark:bg-emerald-950/30 sm:p-10"
+            initial={scrollDriven ? undefined : { opacity: 0, x: -40 }}
+            whileInView={scrollDriven ? undefined : { opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            whileHover={{ scale: 1.01 }}
+            transition={{ type: "spring", stiffness: 300, damping: 25 }}
+            className={`rounded-2xl border border-green-200/60 bg-emerald-50 p-8 dark:border-emerald-800/40 dark:bg-emerald-950/30 sm:p-10${scrollDriven ? " scroll-slide-left" : ""}`}
           >
             <h3 className="font-display text-2xl font-semibold text-foreground">
               For You
@@ -52,15 +70,12 @@ export function BenefitsSection() {
                 <motion.li
                   key={i}
                   initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{
-                    duration: 0.4,
-                    delay: 0.3 + i * 0.1,
-                    ease: "easeOut",
-                  }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.5 }}
+                  transition={{ type: "spring", stiffness: 200, damping: 20, delay: i * 0.08 }}
                   className="flex items-start gap-3"
                 >
-                  <CheckCircleIcon className="mt-0.5 size-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                  <PiCheckCircleFill className="mt-0.5 size-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
                   <span className="text-sm leading-relaxed text-foreground">
                     {benefit}
                   </span>
@@ -71,10 +86,12 @@ export function BenefitsSection() {
 
           {/* For Farmers */}
           <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="rounded-2xl border border-amber-200/60 bg-amber-50 p-8 dark:border-amber-800/40 dark:bg-amber-950/30 sm:p-10"
+            initial={scrollDriven ? undefined : { opacity: 0, x: 40 }}
+            whileInView={scrollDriven ? undefined : { opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            whileHover={{ scale: 1.01 }}
+            transition={{ type: "spring", stiffness: 300, damping: 25 }}
+            className={`rounded-2xl border border-amber-200/60 bg-amber-50 p-8 dark:border-amber-800/40 dark:bg-amber-950/30 sm:p-10${scrollDriven ? " scroll-slide-right" : ""}`}
           >
             <h3 className="font-display text-2xl font-semibold text-foreground">
               For Farmers
@@ -87,15 +104,12 @@ export function BenefitsSection() {
                 <motion.li
                   key={i}
                   initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{
-                    duration: 0.4,
-                    delay: 0.3 + i * 0.1,
-                    ease: "easeOut",
-                  }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.5 }}
+                  transition={{ type: "spring", stiffness: 200, damping: 20, delay: i * 0.08 }}
                   className="flex items-start gap-3"
                 >
-                  <CheckCircleIcon className="mt-0.5 size-5 shrink-0 text-amber-600 dark:text-amber-400" />
+                  <PiCheckCircleFill className="mt-0.5 size-5 shrink-0 text-amber-600 dark:text-amber-400" />
                   <span className="text-sm leading-relaxed text-foreground">
                     {benefit}
                   </span>
