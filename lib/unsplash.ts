@@ -20,7 +20,7 @@ export const farmHeroes = [
   getUnsplashUrl("photo-1523348837708-15d4a09cfac2"),   // rice terraces
   getUnsplashUrl("photo-1501854140801-50d01698950b"),   // green hills farm
   getUnsplashUrl("photo-1560493676-04071c5f467b"),      // farm sunset
-  getUnsplashUrl("photo-1595855759920-86582396756a"),   // berry farm
+  getUnsplashUrl("photo-1504567961542-e24d9439a724"),   // sunflower field
 ] as const
 
 // ---------------------------------------------------------------------------
@@ -44,9 +44,9 @@ export const cropCloseups = {
     getUnsplashUrl("photo-1568702846914-96b305d2aaeb"),
   ],
   berries: [
-    getUnsplashUrl("photo-1498557850523-fd3d118b962e"),
-    getUnsplashUrl("photo-1596451190630-186aff535bf2"),
-    getUnsplashUrl("photo-1499529112087-3cb3b73cec95"),
+    getUnsplashUrl("photo-1498557850523-fd3d118b962e"),   // blueberries in bowl
+    getUnsplashUrl("photo-1577069861033-55d04cec4ef5"),   // raspberries closeup
+    getUnsplashUrl("photo-1594002348772-bc0cb57ade8b"),   // blueberries macro
   ],
   vegetables: [
     getUnsplashUrl("photo-1540420773420-3366772f4999"),
@@ -54,12 +54,12 @@ export const cropCloseups = {
     getUnsplashUrl("photo-1474440692490-2e83ae13ba29"),
   ],
   herbs: [
-    getUnsplashUrl("photo-1466692476868-aef1dfb1e735"),
-    getUnsplashUrl("photo-1466637574441-749b8f19452f"),
+    getUnsplashUrl("photo-1628556270448-4d4e4148e1b1"),   // fresh mint in jar
+    getUnsplashUrl("photo-1457530378978-8bac673b8062"),   // herb seedlings
   ],
   rice: [
-    getUnsplashUrl("photo-1536657464919-892534f60d6e"),
-    getUnsplashUrl("photo-1542601906990-b4d3fb778b09"),
+    getUnsplashUrl("photo-1586201375761-83865001e31c"),   // raw rice grains
+    getUnsplashUrl("photo-1574323347407-f5e1ad6d020b"),   // rice grains closeup
   ],
   mango: [
     getUnsplashUrl("photo-1553279768-865429fa0078"),
@@ -98,12 +98,12 @@ export const produceShots = [
 // ---------------------------------------------------------------------------
 
 export const growthStages = [
-  getUnsplashUrl("photo-1416879595882-3373a0480b5b"),   // seedling
-  getUnsplashUrl("photo-1585320806297-9794b3e4eeae"),   // sprouts in soil
-  getUnsplashUrl("photo-1446071103084-c257b5f70672"),      // flowering plant
-  getUnsplashUrl("photo-1592838064575-70ed626d3a0e"),   // young plant growing
+  getUnsplashUrl("photo-1416879595882-3373a0480b5b"),   // soil and tools
+  getUnsplashUrl("photo-1461354464878-ad92f492a5a0"),   // hands holding cherry tomatoes
+  getUnsplashUrl("photo-1471194402529-8e0f5a675de6"),   // tomatoes on vine
+  getUnsplashUrl("photo-1625246333195-78d9c38ad449"),   // young crops growing
   getUnsplashUrl("photo-1530836369250-ef72a3f5cda8"),   // fruit on vine
-  getUnsplashUrl("photo-1471193945509-9ad0617afabf"),   // mature plants
+  getUnsplashUrl("photo-1471193945509-9ad0617afabf"),   // mature farm produce
 ] as const
 
 // ---------------------------------------------------------------------------
@@ -111,10 +111,10 @@ export const growthStages = [
 // ---------------------------------------------------------------------------
 
 export const delivery = [
-  getUnsplashUrl("photo-1604719312566-8912e9227c6a"),   // paper bag with produce
-  getUnsplashUrl("photo-1556909114-f6e7ad7d3136"),      // kitchen counter
-  getUnsplashUrl("photo-1542223189-67a03fa0f0bd"),      // grocery delivery
-  getUnsplashUrl("photo-1607349913338-fca6f7fc42d0"),   // fresh delivery unboxing
+  getUnsplashUrl("photo-1609780447631-05b93e5a88ea"),   // fruit market display
+  getUnsplashUrl("photo-1606787366850-de6330128bfc"),   // food flatlay
+  getUnsplashUrl("photo-1542223189-67a03fa0f0bd"),      // vegetable crates sorted
+  getUnsplashUrl("photo-1607349913338-fca6f7fc42d0"),   // produce shelves
 ] as const
 
 // ---------------------------------------------------------------------------
@@ -122,10 +122,10 @@ export const delivery = [
 // ---------------------------------------------------------------------------
 
 export const smartFarming = [
-  getUnsplashUrl("photo-1581091226825-a6a2a5aee158"),   // tech / sensor
+  getUnsplashUrl("photo-1551288049-bebda4e38f71"),      // analytics dashboard
   getUnsplashUrl("photo-1473968512647-3e447244af8f"),   // drone aerial
-  getUnsplashUrl("photo-1485827404703-89b55fcc595e"),   // monitoring
-  getUnsplashUrl("photo-1563514227147-6d2ff665a6a0"),   // modern farming
+  getUnsplashUrl("photo-1628352081506-83c43123ed6d"),   // farmer in rice field
+  getUnsplashUrl("photo-1563514227147-6d2ff665a6a0"),   // modern farm aerial
 ] as const
 
 // ---------------------------------------------------------------------------
