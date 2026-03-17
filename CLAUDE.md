@@ -33,5 +33,5 @@ Premium earthy. Nature-forward, purpose-driven, considered design. Photography d
 - Icons: lucide-react (UI), react-icons Phosphor filled (branding)
 - Images: `<img>` with Unsplash URLs
 - Package manager: pnpm only
-- DB: SQLite + Drizzle ORM (prototype)
+- DB: Supabase PostgreSQL + Drizzle ORM
 - Auth: dummy localStorage (real auth deferred)
